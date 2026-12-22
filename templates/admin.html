@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h2 class="mb-4">Dashboard Admin</h2>
+
+    <!-- Stat Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card text-bg-primary shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Total Produk</h6>
+                    <h3 class="mb-0">{{ total_produk }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-bg-success shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Total Stok</h6>
+                    <h3 class="mb-0">{{ total_stok }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-bg-danger shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Produk Habis</h6>
+                    <h3 class="mb-0">{{ produk_habis }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Tambah Produk (Flask-WTF + Bootstrap 5) -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 class="mb-3">Tambah Produk Baru</h4>
+        <form action="{{ url_for('admin_dashboard') }}" method="POST" novalidate class="row g-3">
+            {{ form.hidden_tag() }} <!-- CSRF token -->
+
+            <div class="col-md-4">
+                {{ form.nama.label(class="form-label") }}
+                {{ form.nama(class="form-control" + (" is-invalid" if form.nama.errors else ""), placeholder="Contoh: Spidol") }}
+                {% for error in form.nama.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-3">
+                {{ form.harga.label(class="form-label") }}
+                {{ form.harga(class="form-control" + (" is-invalid" if form.harga.errors else ""), placeholder="5000") }}
+                {% for error in form.harga.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-3">
+                {{ form.stok.label(class="form-label") }}
+                {{ form.stok(class="form-control" + (" is-invalid" if form.stok.errors else ""), placeholder="10") }}
+                {% for error in form.stok.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+                {{ form.submit(class="btn btn-primary w-100") }}
+            </div>
+        </form>
+    </div>
+
+    <!-- Tabel Daftar Produk -->
+    <div class="card shadow-sm p-4">
+        <h4 class="mb-3">Daftar Produk</h4>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Produk</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in produk %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.nama }}</td>
+                        <td>Rp {{ "{:,}".format(item.harga).replace(",", ".") }}</td>
+                        <td>
+                            {% if item.stok == 0 %}
+                                <span class="badge bg-danger">Habis</span>
+                            {% else %}
+                                <span class="badge bg-success">{{ item.stok }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

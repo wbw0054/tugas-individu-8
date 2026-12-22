@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar Produk Toko{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Daftar Produk Toko</h1>
+
+    <div class="controls">
+        <input type="text" id="inputPencarian" placeholder="Cari nama produk...">
+        <button id="btnToggle" type="button">Mode Grid</button>
+        <button id="btnTema" type="button">Mode Gelap (jQuery)</button>
+    </div>
+
+    <div id="daftarProduk">
+        {% for p in produk %}
+        <div class="card produk-item {% if p.stok == 0 %}habis{% endif %}" data-nama="{{ p.nama }}">
+            <strong>{{ p.nama }}</strong><br>
+            Harga: Rp {{ "{:,}".format(p.harga).replace(",", ".") }}<br>
+            Stok: {{ p.stok }}
+        </div>
+        {% else %}
+        <p>Belum ada produk tersedia.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Kontak & Pemesanan{% endblock %}
+
+{% block content %}
+<div class="container my-4" style="max-width: 600px;">
+    <div class="card shadow-sm p-4">
+        <h2 class="mb-3">Form Kontak / Pemesanan</h2>
+        <form method="POST" action="{{ url_for('kontak') }}" novalidate>
+            {{ form.hidden_tag() }} <!-- CSRF token -->
+
+            <div class="mb-3">
+                {{ form.nama.label(class="form-label") }}
+                {{ form.nama(class="form-control" + (" is-invalid" if form.nama.errors else ""), placeholder="Masukkan nama lengkap") }}
+                {% for error in form.nama.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="contoh@email.com") }}
+                {% for error in form.email.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.pesan.label(class="form-label") }}
+                {{ form.pesan(class="form-control" + (" is-invalid" if form.pesan.errors else ""), rows="4", placeholder="Tulis pesan atau detail pesanan Anda...") }}
+                {% for error in form.pesan.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="btn btn-primary w-100") }}
+        </form>
+    </div>
+</div>
+{% endblock %}
